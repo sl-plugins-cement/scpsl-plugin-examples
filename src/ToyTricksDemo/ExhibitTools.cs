@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using LabApi.Features.Wrappers;
 using UnityEngine;
+using PrimitiveToyType = AdminToys.PrimitiveToyType;
 using PrimitiveFlags = AdminToys.PrimitiveFlags;
 
 namespace ToyTricksDemo;
@@ -46,7 +47,7 @@ internal static class ExhibitTools
         bool isStatic = true)
     {
         PrimitiveObjectToy toy = PrimitiveObjectToy.Create(position, rotation, scale, parent, networkSpawn: false);
-        toy.Type = PrimitiveType.Cube;
+        toy.Type = PrimitiveToyType.Cube;
         toy.Flags = PrimitiveFlags.None;
         toy.Color = new Color(0f, 0f, 0f, 0f);
         toy.IsStatic = isStatic;
@@ -64,10 +65,10 @@ internal static class ExhibitTools
     /// <summary>A visible primitive (cube unless overridden; non-colliding unless flags say otherwise).</summary>
     public static PrimitiveObjectToy Visible(
         Vector3 localPos, Quaternion localRot, Vector3 size, Color color, Transform parent, List<AdminToy> bag,
-        PrimitiveType type = PrimitiveType.Cube, PrimitiveFlags flags = PrimitiveFlags.Visible)
+        PrimitiveToyType? type = null, PrimitiveFlags flags = PrimitiveFlags.Visible)
     {
         PrimitiveObjectToy toy = PrimitiveObjectToy.Create(localPos, localRot, size, parent, networkSpawn: false);
-        toy.Type = type;
+        toy.Type = type ?? PrimitiveToyType.Cube;
         toy.Flags = flags;
         toy.Color = color;
         toy.IsStatic = true;

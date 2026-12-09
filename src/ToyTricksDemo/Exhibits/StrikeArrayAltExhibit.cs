@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using LabApi.Features.Wrappers;
 using MEC;
 using UnityEngine;
+using PrimitiveToyType = AdminToys.PrimitiveToyType;
 
 namespace ToyTricksDemo.Exhibits;
 
@@ -166,7 +167,7 @@ internal sealed class StrikeArrayAltExhibit
                 PoolGlass,
                 waveTransform,
                 bag,
-                PrimitiveType.Cylinder);
+                PrimitiveToyType.Cylinder);
         }
 
         for (int wave = 0; wave < WaveCount; wave++)
