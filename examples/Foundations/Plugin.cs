@@ -11,6 +11,7 @@ using LabApi.Loader.Features.Plugins.Enums;
 using MEC;
 using ServerKeybinds;
 using UnityEngine;
+using InventorySystem.Items;
 using Logger = LabApi.Features.Console.Logger;
 
 namespace Cement.Foundations;

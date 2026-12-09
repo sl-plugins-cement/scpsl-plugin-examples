@@ -10,6 +10,8 @@ using PlayerRoles;
 using PlayerRoles.Ragdolls;
 using RelativePositioning;
 using UnityEngine;
+using InventorySystem.Items;
+using PrimitiveToyType = AdminToys.PrimitiveToyType;
 using Logger = LabApi.Features.Console.Logger;
 using PrimitiveFlags = AdminToys.PrimitiveFlags;
 
@@ -142,7 +144,7 @@ internal sealed class FirefightExhibit
         InteractableToy button = ExhibitTools.Button(buttonLocal, Quaternion.identity, new Vector3(0.42f, 0.24f, 0.42f), bay, bag);
         PrimitiveObjectToy buttonCap = ExhibitTools.Visible(
             buttonLocal, Quaternion.identity, new Vector3(0.34f, 0.14f, 0.34f), ButtonIdle, bay, bag,
-            PrimitiveType.Cylinder);
+            PrimitiveToyType.Cylinder);
 
         TextToy statusText = ExhibitTools.Text(
             plinth + new Vector3(0f, 1.55f, 0f),

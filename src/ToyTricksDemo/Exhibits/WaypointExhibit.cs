@@ -5,6 +5,7 @@ using MEC;
 using PlayerRoles;
 using RelativePositioning;
 using UnityEngine;
+using InventorySystem.Items;
 using Logger = LabApi.Features.Console.Logger;
 using PrimitiveFlags = AdminToys.PrimitiveFlags;
 

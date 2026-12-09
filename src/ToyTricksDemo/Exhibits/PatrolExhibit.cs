@@ -7,6 +7,7 @@ using Mirror;
 using PlayerRoles;
 using PlayerRoles.Ragdolls;
 using UnityEngine;
+using InventorySystem.Items;
 using Logger = LabApi.Features.Console.Logger;
 
 namespace ToyTricksDemo.Exhibits;
