@@ -167,7 +167,8 @@ internal sealed class FirefightExhibit
     private static WaypointToy CreateCarrier(
         Vector3 anchor, Transform bay, List<AdminToy> bag, Color deckColor, string label, out AdminToyWaypoint waypoint)
     {
-        WaypointToy carrier = WaypointToy.Create(anchor, Quaternion.identity, Vector3.one, bay, networkSpawn: false);
+        WaypointToy carrier = WaypointToy.Create(anchor, Quaternion.identity, Vector3.one, networkSpawn: false);
+        carrier.Parent = bay;
         waypoint = carrier.Base.GetComponent<AdminToyWaypoint>()
             ?? carrier.Base.GetComponentInChildren<AdminToyWaypoint>(includeInactive: true)
             ?? throw new InvalidOperationException("WaypointToy prefab has no AdminToyWaypoint component.");
