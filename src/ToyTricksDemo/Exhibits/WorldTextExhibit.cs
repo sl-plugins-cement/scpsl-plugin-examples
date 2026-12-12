@@ -43,7 +43,8 @@ internal static class WorldTextExhibit
         // Terminal page at the DeCIRO parameters: DisplaySize (205, 11), scale 0.080 -> 0.82 m physical.
         string header = TextAdvance.FitLine("TERMINAL 205 × 11 @ 0.080", 14, bold: false, SafeAdvance);
         string status = TextAdvance.FitLine("中文全角 ≈ 1em · ASCII ≈ 0.59em", 11, bold: true, SafeAdvance);
-        TextToy terminal = TextToy.Create(new Vector3(0f, 0.55f, 0f), Quaternion.identity, Vector3.one * 0.080f, t, networkSpawn: false);
+        TextToy terminal = TextToy.Create(new Vector3(0f, 0.55f, 0f), Quaternion.identity, Vector3.one * 0.080f, networkSpawn: false);
+        terminal.Parent = t;
         terminal.DisplaySize = new Vector2(205f, 11f);
         terminal.TextFormat =
             "<align=center><nobr><size=10><cspace=0.12><color=#7A856F>TOY TRICKS · WORLD TEXT</color></cspace></size></nobr>\n" +

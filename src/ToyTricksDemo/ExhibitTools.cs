@@ -46,7 +46,8 @@ internal static class ExhibitTools
         Vector3 position, Quaternion rotation, Vector3 scale, Transform? parent, List<AdminToy> bag,
         bool isStatic = true)
     {
-        PrimitiveObjectToy toy = PrimitiveObjectToy.Create(position, rotation, scale, parent, networkSpawn: false);
+        PrimitiveObjectToy toy = PrimitiveObjectToy.Create(position, rotation, scale, networkSpawn: false);
+        toy.Parent = parent;
         toy.Type = PrimitiveToyType.Cube;
         toy.Flags = PrimitiveFlags.None;
         toy.Color = new Color(0f, 0f, 0f, 0f);
@@ -67,7 +68,8 @@ internal static class ExhibitTools
         Vector3 localPos, Quaternion localRot, Vector3 size, Color color, Transform parent, List<AdminToy> bag,
         PrimitiveToyType? type = null, PrimitiveFlags flags = PrimitiveFlags.Visible)
     {
-        PrimitiveObjectToy toy = PrimitiveObjectToy.Create(localPos, localRot, size, parent, networkSpawn: false);
+        PrimitiveObjectToy toy = PrimitiveObjectToy.Create(localPos, localRot, size, networkSpawn: false);
+        toy.Parent = parent;
         toy.Type = type ?? PrimitiveToyType.Cube;
         toy.Flags = flags;
         toy.Color = color;
@@ -85,7 +87,8 @@ internal static class ExhibitTools
         Vector3 localPos, Color color, float intensity, float range, Transform parent, List<AdminToy> bag,
         bool isStatic = true)
     {
-        LightSourceToy light = LightSourceToy.Create(localPos, Quaternion.identity, parent, networkSpawn: false);
+        LightSourceToy light = LightSourceToy.Create(localPos, Quaternion.identity, networkSpawn: false);
+        light.Parent = parent;
         light.Type = LightType.Point;
         light.Color = color;
         light.Intensity = intensity;
@@ -113,7 +116,8 @@ internal static class ExhibitTools
     public static InteractableToy Button(
         Vector3 localPos, Quaternion localRot, Vector3 size, Transform parent, List<AdminToy> bag)
     {
-        InteractableToy button = InteractableToy.Create(localPos, localRot, size, parent, networkSpawn: false);
+        InteractableToy button = InteractableToy.Create(localPos, localRot, size, networkSpawn: false);
+        button.Parent = parent;
         button.Shape = AdminToys.InvisibleInteractableToy.ColliderShape.Box;
         button.InteractionDuration = 0f;
         button.IsLocked = false;
@@ -131,7 +135,8 @@ internal static class ExhibitTools
         Vector3 localPos, float metersWide, Vector2 displaySize, string tmpText, Transform parent, List<AdminToy> bag)
     {
         float scale = TextScaleFor(metersWide, displaySize.x);
-        TextToy text = TextToy.Create(localPos, Quaternion.identity, Vector3.one * scale, parent, networkSpawn: false);
+        TextToy text = TextToy.Create(localPos, Quaternion.identity, Vector3.one * scale, networkSpawn: false);
+        text.Parent = parent;
         text.DisplaySize = displaySize;
         text.TextFormat = tmpText;
         text.IsStatic = true;

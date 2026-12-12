@@ -58,7 +58,8 @@ internal sealed class WaypointExhibit
             bag);
 
         Vector3 anchor = bayOffset + new Vector3(0f, 1.05f, 0f);
-        WaypointToy waypoint = WaypointToy.Create(anchor, Quaternion.identity, Vector3.one, galleryRoot, networkSpawn: false);
+        WaypointToy waypoint = WaypointToy.Create(anchor, Quaternion.identity, Vector3.one, networkSpawn: false);
+        waypoint.Parent = galleryRoot;
         AdminToyWaypoint targetWaypoint = waypoint.Base.GetComponent<AdminToyWaypoint>()
             ?? waypoint.Base.GetComponentInChildren<AdminToyWaypoint>(includeInactive: true)
             ?? throw new InvalidOperationException("WaypointToy prefab has no AdminToyWaypoint component.");
